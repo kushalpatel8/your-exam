@@ -10,6 +10,14 @@ from app.database.mongodb import (
     close_mongodb
 )
 from app.database.indexes import create_indexes
+from app.routes import (
+    users_router,
+    search_router,
+    questions_router,
+    ai_router,
+    bookmarks_router,
+    practice_router
+)
 
 
 @asynccontextmanager
@@ -35,7 +43,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[settings.frontend_url],
     allow_credentials=True,
-    allow_methods=["GET", "POST", "PUT", "DELETE"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"]
 )
 
@@ -57,3 +65,10 @@ async def health():
         "success": True,
         "message": "PrepAI backend is running"
     }
+    
+app.include_router(users_router)
+app.include_router(search_router)
+app.include_router(questions_router)
+app.include_router(ai_router)
+app.include_router(bookmarks_router)
+app.include_router(practice_router)

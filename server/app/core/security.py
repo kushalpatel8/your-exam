@@ -1,3 +1,4 @@
+from functools import lru_cache
 import jwt
 from jwt import PyJWKClient
 from fastapi import Depends, HTTPException, status
@@ -8,8 +9,12 @@ from app.core.config import settings
 # Extract Bearer token from request
 security = HTTPBearer()
 
-# Clerk public keys endpoint
-jwks_client = PyJWKClient(settings.clerk_jwks_url)
+
+@lru_cache
+def get_jwks_client() -> PyJWKClient:
+    if not settings.clerk_jwks_url:
+        raise RuntimeError("CLERK_JWKS_URL is not configured")
+    return PyJWKClient(settings.clerk_jwks_url)
 
 
 def verify_clerk_token(token: str) -> dict:
@@ -18,7 +23,7 @@ def verify_clerk_token(token: str) -> dict:
     """
     try:
         # Get signing key from Clerk JWKS
-        signing_key = jwks_client.get_signing_key_from_jwt(token)
+        signing_key = get_jwks_client().get_signing_key_from_jwt(token)
 
         # Verify token signature and claims
         payload = jwt.decode(
