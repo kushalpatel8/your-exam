@@ -55,7 +55,11 @@ register_exception_handlers(app)
 async def root():
     return {
         "success": True,
-        "message": "Welcome to PrepAI API"
+        "status": "deployed",
+        "message": "YourExam (PrepAI) backend is deployed and running",
+        "environment": settings.app_env,
+        "health": "/health",
+        "docs": "/docs"
     }
 
 
