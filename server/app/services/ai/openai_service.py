@@ -1,13 +1,7 @@
-from functools import lru_cache
-from rapidocr_onnxruntime import RapidOCR
+import httpx
 from openai import AsyncOpenAI, BadRequestError
 from app.core.config import settings
 from app.utils.json_parser import extract_json_from_text
-
-
-@lru_cache
-def get_ocr_engine() -> RapidOCR:
-    return RapidOCR()
 
 
 class OpenAIService:
@@ -117,12 +111,27 @@ class OpenAIService:
         branch: str | None = None,
     ) -> dict:
         """
-        Extract question text via local OCR, then identify subject and topic with the LLM.
+        Extract question text via lightweight OCR API, then classify & solve with Groq.
         """
+        ext = mime_type.split("/")[-1] if "/" in mime_type else "png"
         try:
-            ocr_result, _ = get_ocr_engine()(image_bytes)
-            extracted_lines = [item[1] for item in (ocr_result or []) if len(item) >= 2]
-            ocr_text = " ".join(extracted_lines).strip()
+            async with httpx.AsyncClient(timeout=20.0) as http:
+                ocr_res = await http.post(
+                    "https://api.ocr.space/parse/image",
+                    data={
+                        "apikey": settings.ocr_space_api_key or "helloworld",
+                        "language": "eng",
+                        "OCREngine": "2",
+                    },
+                    files={"file": (f"upload.{ext}", image_bytes, mime_type)},
+                )
+                ocr_res.raise_for_status()
+                payload = ocr_res.json()
+                parsed_results = payload.get("ParsedResults") or []
+                ocr_text = " ".join(
+                    (item.get("ParsedText") or "").strip()
+                    for item in parsed_results
+                ).strip()
         except Exception as error:
             raise RuntimeError(f"Image OCR failed: {error}") from error
 

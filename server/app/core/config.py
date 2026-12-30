@@ -27,8 +27,9 @@ class Settings(BaseSettings):
     openai_model: str = "openai"
     default_llm: str = "groq"
 
-    # Tavily Search
+    # Tavily Search & OCR
     tavily_api_key: str = ""
+    ocr_space_api_key: str = "helloworld"
 
     # Cache
     cache_ttl: int = 3600

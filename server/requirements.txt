@@ -1,7 +1,6 @@
 fastapi
-uvicorn[standard]
+uvicorn
 pymongo
-motor
 python-dotenv
 pydantic-settings
 pydantic[email]
@@ -11,5 +10,3 @@ openai
 tavily-python
 cachetools
 python-multipart
-rapidocr-onnxruntime
-pillow
