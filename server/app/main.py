@@ -7,8 +7,9 @@ from app.core.exceptions import register_exception_handlers
 
 from app.database.mongodb import (
     connect_to_mongodb,
-    close_mongodb
+    close_mongodb,
 )
+from app.database import mongodb as mongodb_module
 from app.database.indexes import create_indexes
 from app.routes import (
     users_router,
@@ -20,12 +21,20 @@ from app.routes import (
 )
 
 
+_db_startup_error: str | None = None
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-
-    # Startup
-    await connect_to_mongodb()
-    await create_indexes()
+    global _db_startup_error
+    # Startup (do not crash serverless boot if DB env/network is unavailable)
+    try:
+        await connect_to_mongodb()
+        await create_indexes()
+        _db_startup_error = None
+    except Exception as exc:
+        _db_startup_error = str(exc)
+        print(f"Warning: MongoDB startup skipped: {exc}")
 
     yield
 
@@ -65,9 +74,12 @@ async def root():
 
 @app.get("/health")
 async def health():
+    db_connected = mongodb_module.database is not None
     return {
         "success": True,
-        "message": "PrepAI backend is running"
+        "message": "PrepAI backend is running",
+        "database": "connected" if db_connected else "disconnected",
+        **({"database_error": _db_startup_error} if not db_connected and _db_startup_error else {}),
     }
     
 app.include_router(users_router)

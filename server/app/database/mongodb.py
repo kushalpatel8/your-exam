@@ -12,6 +12,8 @@ async def connect_to_mongodb():
     Establish an asynchronous connection to MongoDB Atlas.
     """
     global mongo_client, database
+    if not settings.mongodb_url:
+        raise RuntimeError("MONGODB_URI is not configured")
     try:
         mongo_client = AsyncMongoClient(
             settings.mongodb_url,

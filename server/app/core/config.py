@@ -10,7 +10,10 @@ class Settings(BaseSettings):
     frontend_url: str = "http://localhost:5173"
 
     # MongoDB
-    mongodb_url: str = Field(validation_alias=AliasChoices("mongodb_url", "mongodb_uri"))
+    mongodb_url: str = Field(
+        default="",
+        validation_alias=AliasChoices("mongodb_url", "mongodb_uri"),
+    )
     database_name: str = "prepai"
 
     # Clerk Authentication
