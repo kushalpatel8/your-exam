@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../../components/common/Button';
-import ErrorMessage from '../../components/common/ErrorMessage';
 import Loader from '../../components/common/Loader';
 import PageHeader from '../../components/PageHeader';
 import { ROUTES } from '../../constants/routes';
@@ -18,7 +17,6 @@ const Dashboard = () => {
     searchHistory: [],
     bookmarks: [],
     practiceHistory: [],
-    error: null,
   });
 
   useEffect(() => {
@@ -38,7 +36,6 @@ const Dashboard = () => {
         searchHistory: res.searchHistory,
         bookmarks: res.bookmarks,
         practiceHistory: res.practiceHistory,
-        error: res.success ? null : 'Some dashboard sections could not be loaded.',
       });
     };
 
@@ -64,8 +61,6 @@ const Dashboard = () => {
           </Link>
         }
       />
-
-      {state.error && <ErrorMessage message={state.error} />}
 
       {/* Quick Stats */}
       <div className="grid gap-4 sm:grid-cols-3">
