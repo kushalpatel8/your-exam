@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     # Application
     app_name: str = "PrepAI"
     app_env: str = "development"
-    frontend_url: str = "http://localhost:5173"
+    frontend_url: str = "https://your-exam.vercel.app"
 
     # MongoDB
     mongodb_url: str = Field(

@@ -2,6 +2,8 @@
 
 **YourExam** is a full-stack AI-powered exam preparation platform built for **UPSC Civil Services (CSE)** and **GATE** aspirants. Students can search any syllabus topic, paste a past-year question, or upload a photo/screenshot of a question to immediately get **related Previous Year Questions (PYQs)**, **high-probability Expected Questions** (with 4 options, answer, and explanation), structured topic explanations, and timed practice tests.
 
+- **Live:** https://your-exam.vercel.app
+
 ---
 
 ## Key Features

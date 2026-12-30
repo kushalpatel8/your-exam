@@ -1,4 +1,4 @@
-const rawBaseUrl = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
+const rawBaseUrl = import.meta.env.VITE_API_URL || 'https://your-exam-server.vercel.app';
 export const API_BASE_URL = rawBaseUrl.replace(/\/+$/, '');
 
 let authTokenGetter = null;
