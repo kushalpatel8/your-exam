@@ -59,8 +59,29 @@ export async function removeSearchHistory() {
   }
 }
 
+export async function runImageSearch({ file, exam = 'UPSC', branch, subject }) {
+  if (!file) {
+    return { success: false, error: 'Please select a photo to search', status: 400 };
+  }
+  if (exam === 'GATE' && !branch) {
+    return { success: false, error: 'GATE branch is required', status: 400 };
+  }
+
+  try {
+    const data = await searchService.searchByImage({ file, exam, branch, subject });
+    return { success: true, data };
+  } catch (error) {
+    return {
+      success: false,
+      error: error?.message || 'Photo search failed',
+      status: error?.status ?? 500,
+    };
+  }
+}
+
 export const searchController = {
   runSearch,
+  runImageSearch,
   loadSearchHistory,
   removeSearchHistory,
 };

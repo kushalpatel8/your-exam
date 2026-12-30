@@ -15,7 +15,7 @@ DifficultyType = Literal["Easy", "Medium", "Hard"]
 
 QuestionType = Literal["MCQ", "MSQ", "NAT"]
 
-AIProvider = Literal["gemini", "openai"]
+AIProvider = Literal["groq", "openai"]
 
 
 # ============================================================

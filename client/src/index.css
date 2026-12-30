@@ -1,1 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-slate-950: #090e1a;
+  --color-slate-900: #0f172a;
+  --color-slate-800: #1e293b;
+  --color-slate-700: #334155;
+  --color-slate-400: #94a3b8;
+  --color-slate-50: #f8fafc;
+
+  --color-indigo-950: #2a1c06;
+  --color-indigo-900: #452806;
+  --color-indigo-800: #78350f;
+  --color-indigo-700: #b45309;
+  --color-indigo-600: #d97706;
+  --color-indigo-500: #f59e0b;
+  --color-indigo-400: #fbbf24;
+  --color-indigo-300: #fcd34d;
+  --color-indigo-200: #fde68a;
+  --color-indigo-100: #fef3c7;
+  --color-indigo-50: #fffbeb;
+
+  --color-violet-600: #f59e0b;
+  --color-violet-400: #fbbf24;
+}
+
+:root {
+  --font-inter: 'Inter', sans-serif;
+
+  /* Mindful Dusk Palette (Dark Mode Default) */
+  --echo-primary: #F59E0B;
+  --echo-primary-rgb: 245, 158, 11;
+  --echo-primary-light: #FBBF24;
+  --echo-secondary: #94A3B8;
+  --echo-accent: #F59E0B;
+  --echo-bg: #0F172A;
+  --echo-surface: #1E293B;
+  --echo-surface-2: #334155;
+  --echo-border: rgba(148, 163, 184, 0.3);
+  --echo-text: #F8FAFC;
+  --echo-text-muted: #94A3B8;
+  --echo-nav-bg: rgba(15, 23, 42, 0.85);
+  --echo-glass-bg: rgba(30, 41, 59, 0.4);
+
+  --echo-primary-low: rgba(var(--echo-primary-rgb), 0.15);
+  --echo-danger-low: rgba(239, 68, 68, 0.12);
+  --echo-success-low: rgba(34, 197, 94, 0.12);
+  --echo-warning-low: rgba(245, 158, 11, 0.12);
+  --echo-orb-opacity: 0.12;
+  --radius: 0.75rem;
+}
+
+[data-theme='light'] {
+  /* Sunset Palette (Light Mode) */
+  --echo-bg: #fff7ed;
+  --echo-surface: #FFFFFF;
+  --echo-surface-2: #ffedd5;
+  --echo-border: rgba(225, 29, 72, 0.12);
+  --echo-text: #431407;
+  --echo-text-muted: #9a3412;
+  --echo-nav-bg: rgba(67, 20, 7, 0.92);
+  --echo-glass-bg: rgba(255, 255, 255, 0.75);
+
+  --echo-primary: #d97706;
+  --echo-primary-rgb: 217, 119, 6;
+  --echo-primary-light: #f59e0b;
+  --echo-primary-low: rgba(217, 119, 6, 0.10);
+  --echo-secondary: #e11d48;
+
+  --echo-danger-low: rgba(212, 136, 110, 0.15);
+  --echo-success-low: rgba(168, 197, 160, 0.25);
+  --echo-warning-low: rgba(242, 196, 164, 0.25);
+  --echo-orb-opacity: 0.10;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--echo-bg);
+    color: var(--echo-text);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: -15vw;
+    left: -10vw;
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, var(--echo-primary) 0%, transparent 70%);
+    opacity: var(--echo-orb-opacity);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -15vw;
+    right: -10vw;
+    width: 40vw;
+    height: 40vw;
+    background: radial-gradient(circle, var(--echo-secondary) 0%, transparent 70%);
+    opacity: var(--echo-orb-opacity);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  ::selection {
+    background-color: rgba(var(--echo-primary-rgb), 0.28);
+    color: var(--echo-text);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--echo-surface);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--echo-border);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--echo-primary);
+  }
+}
+
+.app-ambient-bg {
+  background-color: var(--echo-bg);
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% -8%, var(--echo-primary-low), transparent),
+    radial-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 26px 26px;
+}
+
+.glass {
+  background: var(--echo-nav-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--echo-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-panel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--echo-border);
+  border-radius: 1.5rem;
+  box-shadow:
+    0 10px 30px -10px rgba(0, 0, 0, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.glass-panel:hover {
+  transform: translateY(-4px);
+  border-color: var(--echo-primary);
+  box-shadow:
+    0 20px 40px -15px rgba(0, 0, 0, 0.4),
+    0 0 20px var(--echo-primary-low);
+}
+
+.echo-card {
+  background: var(--echo-glass-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--echo-border);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.echo-card:hover {
+  border-color: rgba(var(--echo-primary-rgb), 0.45);
+  box-shadow: 0 8px 30px rgba(var(--echo-primary-rgb), 0.12);
+  transform: translateY(-2px);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--echo-primary), var(--echo-secondary), var(--echo-primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--echo-primary), var(--echo-primary-light));
+  color: var(--echo-bg);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(var(--echo-primary-rgb), 0.45);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(var(--echo-primary-rgb), 0.3); }
+  50% { box-shadow: 0 0 40px rgba(var(--echo-primary-rgb), 0.6); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-fade-in-up { animation: fade-in-up 0.6s ease-out forwards; }

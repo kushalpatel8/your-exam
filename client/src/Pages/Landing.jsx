@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Show } from '@clerk/react';
 
 const SAMPLE_BANK = [
   {
@@ -123,7 +124,7 @@ const Landing = () => {
   return (
     <main className="text-slate-900 dark:text-slate-100">
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-b from-indigo-50/70 via-white to-slate-50 px-4 pt-14 pb-16 sm:px-6 lg:px-8 dark:border-slate-800 dark:from-indigo-950/30 dark:via-slate-900 dark:to-slate-900">
+      <section className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-b from-indigo-50/70 via-white/80 to-transparent px-4 pt-14 pb-16 sm:px-6 lg:px-8 dark:border-slate-800/80 dark:from-indigo-500/10 dark:via-slate-900/60 dark:to-transparent">
         <div className="mx-auto max-w-5xl text-center">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-indigo-700 shadow-xs dark:border-indigo-800/70 dark:bg-slate-800/80 dark:text-indigo-300">
             <span className="h-2 w-2 rounded-full bg-emerald-500" />
@@ -146,7 +147,7 @@ const Landing = () => {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/register"
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-indigo-600/20 transition-all hover:bg-indigo-700 active:scale-[0.98]"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-indigo-600 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-indigo-500/25 transition-all hover:from-indigo-400 hover:to-indigo-500 active:scale-[0.98]"
             >
               Start Searching Free
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -164,7 +165,7 @@ const Landing = () => {
 
         {/* Interactive Search & Preview Demo */}
         <div id="search-preview" className="mx-auto mt-14 max-w-6xl">
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-slate-200/50 sm:p-6 dark:border-slate-800 dark:bg-slate-800/70 dark:shadow-none">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-slate-200/50 sm:p-6 dark:border-slate-700/70 dark:bg-slate-800/65 dark:backdrop-blur-md dark:shadow-2xl dark:shadow-black/30">
             {/* Controls */}
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               {/* Exam Filter */}
@@ -443,7 +444,7 @@ const Landing = () => {
       {/* How It Works */}
       <section
         id="how-it-works"
-        className="border-t border-slate-200/80 bg-white px-4 py-16 sm:px-6 lg:px-8 dark:border-slate-800 dark:bg-slate-900/50"
+        className="border-t border-slate-200/80 bg-white/70 px-4 py-16 sm:px-6 lg:px-8 dark:border-slate-800/80 dark:bg-slate-900/40"
       >
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
@@ -489,37 +490,34 @@ const Landing = () => {
         </div>
       </section>
 
-      {/* Bottom CTA */}
-      <section className="px-4 py-14 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-5xl rounded-2xl bg-indigo-600 px-6 py-10 text-center text-white shadow-lg shadow-indigo-600/20 sm:px-12">
-          <h2 className="text-2xl font-bold sm:text-3xl">
-            Ready to upgrade your UPSC &amp; GATE revision?
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-indigo-100 sm:text-base">
-            Create a free account to search the full PYQ bank, bookmark weak topics, and practice
-            expected questions.
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link
-              to="/register"
-              className="rounded-xl bg-white px-6 py-3 text-sm font-semibold text-indigo-600 transition-colors hover:bg-indigo-50"
-            >
-              Create Free Account
-            </Link>
-            <Link
-              to="/login"
-              className="rounded-xl border border-indigo-400 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
-            >
-              Sign In
-            </Link>
+      {/* Bottom CTA (hidden when signed in) */}
+      <Show when="signed-out">
+        <section className="px-4 py-14 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-5xl rounded-2xl bg-indigo-600 px-6 py-10 text-center text-white shadow-lg shadow-indigo-600/20 sm:px-12">
+            <h2 className="text-2xl font-bold sm:text-3xl">
+              Ready to upgrade your UPSC &amp; GATE revision?
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-sm text-indigo-100 sm:text-base">
+              Create a free account to search the full PYQ bank, bookmark weak topics, and practice
+              expected questions.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Link
+                to="/register"
+                className="rounded-xl bg-white px-6 py-3 text-sm font-semibold text-indigo-600 transition-colors hover:bg-indigo-50"
+              >
+                Create Free Account
+              </Link>
+              <Link
+                to="/login"
+                className="rounded-xl border border-indigo-400 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
+              >
+                Sign In
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-slate-200 py-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-        © {new Date().getFullYear()} YourExam · UPSC &amp; GATE PYQ &amp; Expected Question Explorer
-      </footer>
+        </section>
+      </Show>
     </main>
   );
 };

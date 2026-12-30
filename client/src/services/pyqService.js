@@ -2,7 +2,7 @@ import { generateAIQuestions } from './aiService';
 import { getQuestions } from './questionService';
 
 export const fetchRelatedPYQs = (
-  { exam, branch, subject, topic, provider = 'gemini', difficulty = 'MEDIUM' },
+  { exam, branch, subject, topic, provider = 'groq', difficulty = 'MEDIUM' },
   token
 ) =>
   generateAIQuestions(
@@ -25,7 +25,7 @@ export const fetchPYQsAndExpected = (
     branch,
     subject,
     topic,
-    provider = 'gemini',
+    provider = 'groq',
     difficulty = 'MEDIUM',
     expected_question_count = 5,
   },

@@ -65,7 +65,7 @@ export async function getGatePyqsAndExpected({
   topic,
   difficulty = 'MEDIUM',
   expected_question_count = 5,
-  provider = 'gemini',
+  provider = 'groq',
 }) {
   const normalizedBranch = normalizeBranch(branch);
   if (!normalizedBranch) {
@@ -99,7 +99,7 @@ export async function explainGateTopic({
   branch,
   subject,
   topic,
-  provider = 'gemini',
+  provider = 'groq',
 }) {
   const normalizedBranch = normalizeBranch(branch);
   if (!normalizedBranch) {

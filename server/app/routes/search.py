@@ -1,8 +1,10 @@
 from datetime import datetime, timezone
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
 from app.core.security import get_current_user
 from app.database.mongodb import get_database
 from app.schemas.search_schema import SearchRequest
+from app.services.ai import get_llm_service
+from app.services.pyq import pyq_service
 from app.services.search import tavily_service
 
 router = APIRouter(prefix="/api/search", tags=["Search"])
@@ -88,4 +90,128 @@ async def clear_search_history(
         "success": True,
         "deleted_count": result.deleted_count,
         "message": "Search history cleared"
+    }
+
+
+ALLOWED_IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp", "image/gif"}
+MAX_IMAGE_BYTES = 5 * 1024 * 1024
+
+
+@router.post("/by-image")
+async def search_by_image(
+    file: UploadFile = File(...),
+    exam: str = Form("UPSC"),
+    branch: str | None = Form(None),
+    subject: str | None = Form(None),
+    current_user: dict = Depends(get_current_user),
+):
+    normalized_exam = exam.strip().upper()
+    if normalized_exam not in {"UPSC", "GATE"}:
+        raise HTTPException(status_code=400, detail="Exam must be UPSC or GATE.")
+    if normalized_exam == "GATE" and not (branch and branch.strip()):
+        raise HTTPException(status_code=400, detail="GATE branch is required.")
+
+    content_type = (file.content_type or "").lower()
+    if content_type not in ALLOWED_IMAGE_TYPES:
+        raise HTTPException(
+            status_code=400,
+            detail="Unsupported image format. Upload PNG, JPEG, WEBP, or GIF.",
+        )
+
+    image_bytes = await file.read()
+    if not image_bytes:
+        raise HTTPException(status_code=400, detail="Uploaded image is empty.")
+    if len(image_bytes) > MAX_IMAGE_BYTES:
+        raise HTTPException(status_code=400, detail="Image must be 5 MB or smaller.")
+
+    normalized_branch = branch.strip().upper() if normalized_exam == "GATE" and branch else None
+
+    try:
+        llm = get_llm_service("groq")
+        vision_data = await llm.extract_topic_from_image(
+            image_bytes=image_bytes,
+            mime_type=content_type,
+            exam=normalized_exam,
+            branch=normalized_branch,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+    extracted_text = (vision_data.get("extracted_text") or "").strip()
+    detected_subject = (subject or vision_data.get("subject") or "General").strip()
+    detected_topic = (vision_data.get("topic") or extracted_text[:80] or detected_subject).strip()
+    uploaded_answer = (vision_data.get("answer") or "").strip() or None
+    uploaded_explanation = (vision_data.get("explanation") or "").strip() or None
+
+    db = get_database()
+    await db.search_history.insert_one({
+        "clerk_user_id": current_user["user_id"],
+        "exam": normalized_exam,
+        "branch": normalized_branch,
+        "subject": detected_subject,
+        "topic": detected_topic,
+        "search_type": "IMAGE",
+        "created_at": datetime.now(timezone.utc),
+    })
+
+    related_pyqs: list[dict] = []
+    expected_questions: list[dict] = []
+
+    try:
+        pyq_result = await pyq_service.get_pyqs(
+            exam=normalized_exam,
+            subject=detected_subject,
+            topic=detected_topic,
+            branch=normalized_branch,
+            provider="groq",
+        )
+        related_pyqs = pyq_result.get("questions", [])
+    except Exception:
+        related_pyqs = []
+
+    try:
+        exp_prompt = f"""
+Based on this {normalized_exam} photo query:
+Topic: {detected_topic}
+Subject: {detected_subject}
+Extracted Text: {extracted_text}
+
+Generate 4 expected exam questions in strict JSON:
+{{
+  "questions": [
+    {{
+      "question_text": "...",
+      "question_type": "MCQ",
+      "options": ["A) ...", "B) ...", "C) ...", "D) ..."],
+      "correct_answer": "A",
+      "explanation": "...",
+      "difficulty": "MEDIUM",
+      "question_origin": "AI_EXPECTED"
+    }}
+  ]
+}}
+""".strip()
+        exp_result = await llm.generate_json(
+            prompt=exp_prompt,
+            system_instruction="You are an expert UPSC and GATE question designer. Return valid JSON only.",
+        )
+        for q in (exp_result.get("questions", []) if isinstance(exp_result, dict) else []):
+            if isinstance(q, dict) and q.get("question_text"):
+                q["question_origin"] = "AI_EXPECTED"
+                expected_questions.append(q)
+    except Exception:
+        expected_questions = []
+
+    return {
+        "success": True,
+        "exam": normalized_exam,
+        "branch": normalized_branch,
+        "extracted_text": extracted_text,
+        "subject": detected_subject,
+        "topic": detected_topic,
+        "uploaded_answer": uploaded_answer,
+        "uploaded_explanation": uploaded_explanation,
+        "related_pyqs": related_pyqs,
+        "expected_questions": expected_questions,
+        "message": "Photo search completed successfully",
     }

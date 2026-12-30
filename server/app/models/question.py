@@ -46,7 +46,7 @@ class QuestionModel(BaseModel):
     exam_year: Optional[int] = None
     source: Optional[QuestionSource] = None
     llm_provider: Optional[
-        Literal["gemini", "openai"]
+        Literal["groq", "openai"]
     ] = None
 
     created_at: datetime = Field(

@@ -44,8 +44,9 @@ export async function apiRequest(
   { method = 'GET', body, params, token, headers = {}, signal } = {}
 ) {
   const resolvedToken = await getAuthToken(token);
+  const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
   const requestHeaders = {
-    ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+    ...(body !== undefined && !isFormData ? { 'Content-Type': 'application/json' } : {}),
     ...(resolvedToken ? { Authorization: `Bearer ${resolvedToken}` } : {}),
     ...headers,
   };
@@ -53,7 +54,7 @@ export async function apiRequest(
   const response = await fetch(buildUrl(path, params), {
     method,
     headers: requestHeaders,
-    body: body !== undefined ? JSON.stringify(body) : undefined,
+    body: body !== undefined ? (isFormData ? body : JSON.stringify(body)) : undefined,
     signal,
   });
 

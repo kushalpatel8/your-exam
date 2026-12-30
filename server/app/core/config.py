@@ -19,9 +19,13 @@ class Settings(BaseSettings):
     clerk_issuer: str = ""
 
     # AI Providers
-    openai_api_key: str = ""
-    gemini_api_key: str = ""
-    default_llm: str = "gemini"
+    groq_api_key: str = ""
+    groq_base_url: str = "https://api.groq.com/openai/v1"
+    groq_model: str = "openai/gpt-oss-120b"
+    openai_api_key: str = "free"
+    openai_base_url: str = "https://text.pollinations.ai/openai"
+    openai_model: str = "openai"
+    default_llm: str = "groq"
 
     # Tavily Search
     tavily_api_key: str = ""

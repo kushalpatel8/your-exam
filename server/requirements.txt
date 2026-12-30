@@ -8,6 +8,8 @@ pydantic[email]
 httpx
 PyJWT[crypto]
 openai
-google-genai
 tavily-python
 cachetools
+python-multipart
+rapidocr-onnxruntime
+pillow

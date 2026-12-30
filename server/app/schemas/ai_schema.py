@@ -8,10 +8,7 @@ class AIRequest(BaseModel):
     subject: str
     topic: str
 
-    provider: Literal[
-        "gemini",
-        "openai"
-    ] = "gemini"
+    provider: Literal["groq", "openai"] = "groq"
     include_pyq: bool = True
     include_expected: bool = True
     difficulty: Literal[

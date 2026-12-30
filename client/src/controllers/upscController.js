@@ -41,7 +41,7 @@ export async function getUpscPyqsAndExpected({
   topic,
   difficulty = 'MEDIUM',
   expected_question_count = 5,
-  provider = 'gemini',
+  provider = 'groq',
 }) {
   if (!subject?.trim() || !topic?.trim()) {
     return { success: false, error: 'Subject and topic are required', status: 400 };
@@ -66,7 +66,7 @@ export async function getUpscPyqsAndExpected({
   }
 }
 
-export async function explainUpscTopic({ subject, topic, provider = 'gemini' }) {
+export async function explainUpscTopic({ subject, topic, provider = 'groq' }) {
   if (!subject?.trim() || !topic?.trim()) {
     return { success: false, error: 'Subject and topic are required', status: 400 };
   }

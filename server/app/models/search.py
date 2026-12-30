@@ -16,10 +16,7 @@ class SearchHistoryModel(BaseModel):
         "SUBJECT",
     ] = "TOPIC"
     
-    llm_provider: Literal[
-        "gemini",
-        "openai"
-    ] = "gemini"
+    llm_provider: Literal["groq", "openai"] = "groq"
     
     created_at: datetime = Field(
         default_factory=lambda: datetime.now(timezone.utc)

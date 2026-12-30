@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from 'react';
 import { useAuth as useClerkAuth, useUser as useClerkUser } from '@clerk/react';
-import { authController } from '../controllers/authController';
+import { authController } from '../controllers/authController.js';
 
 export function useAuth() {
   const { isLoaded, isSignedIn, userId, getToken, signOut } = useClerkAuth();

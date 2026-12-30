@@ -137,7 +137,7 @@ async def explain_topic(
         "provider": provider,
     }
     cache_key = cache_service.generate_cache_key(
-        namespace="topic_explain",
+        namespace="topic_explain_v2",
         payload=cache_payload,
     )
     cached_explanation = await cache_service.get(cache_key)
@@ -148,30 +148,58 @@ async def explain_topic(
             "subject": data.subject,
             "topic": data.topic,
             "provider": provider,
+            "structured": cached_explanation.get("structured"),
             "explanation": cached_explanation.get("explanation", ""),
             "cached": True,
         }
 
     branch_text = f" ({data.branch})" if data.exam == "GATE" and data.branch else ""
-    prompt = (
-        f"Explain the {data.exam}{branch_text} topic '{data.topic}' under subject '{data.subject}'. "
-        "Include core concepts, common exam traps, and key takeaways for revision."
-    )
+    prompt = f"""
+Explain the {data.exam}{branch_text} topic "{data.topic}" under subject "{data.subject}".
+Return ONLY a valid JSON object (no markdown fences, no extra prose) with this exact structure:
+{{
+  "title": "Short clear topic title",
+  "overview": "2-3 crisp sentences summarizing the topic and its exam relevance.",
+  "core_concepts": [
+    {{
+      "heading": "Concept name",
+      "points": ["Concise bullet 1", "Concise bullet 2"]
+    }}
+  ],
+  "exam_traps": [
+    {{
+      "trap": "Common mistake or trap",
+      "clarification": "Exact rule or distinction to remember"
+    }}
+  ],
+  "quick_revision": [
+    {{
+      "term": "Key term / fact",
+      "takeaway": "One-line takeaway",
+      "example": "Concrete exam example"
+    }}
+  ],
+  "exam_tip": "High-yield Prelims/Mains or GATE problem-solving tip"
+}}
+""".strip()
+
     try:
         llm = get_llm_service(provider)
-        explanation = await llm.generate_response(
+        structured = await llm.generate_json(
             prompt=prompt,
-            system_instruction="You are an expert UPSC and GATE mentor. Be concise, accurate, and exam-focused.",
+            system_instruction="You are an expert UPSC and GATE mentor. Return clean, accurate, structured JSON only without markdown symbols.",
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:
         raise AIProviderException(f"AI explanation failed: {exc}") from exc
 
+    plain_summary = structured.get("overview", "") if isinstance(structured, dict) else str(structured)
+
     await cache_service.set(
         cache_key=cache_key,
-        data={"explanation": explanation},
-        namespace="topic_explain",
+        data={"structured": structured, "explanation": plain_summary},
+        namespace="topic_explain_v2",
         metadata=cache_payload,
     )
 
@@ -181,6 +209,7 @@ async def explain_topic(
         "subject": data.subject,
         "topic": data.topic,
         "provider": provider,
-        "explanation": explanation,
+        "structured": structured,
+        "explanation": plain_summary,
         "cached": False,
     }

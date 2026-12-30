@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { authController } from '../controllers/authController';
-import { userController } from '../controllers/userController';
+import { authController } from '../controllers/authController.js';
+import { userController } from '../controllers/userController.js';
 import { useAuth } from './useAuth';
 
 export function useUser({ autoLoad = true } = {}) {

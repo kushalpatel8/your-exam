@@ -6,7 +6,7 @@ export const generateAIQuestions = (
     branch,
     subject,
     topic,
-    provider = 'gemini',
+    provider = 'groq',
     include_pyq = true,
     include_expected = true,
     difficulty = 'MEDIUM',
@@ -31,7 +31,7 @@ export const generateAIQuestions = (
   );
 
 export const explainTopic = (
-  { exam, branch, subject, topic, provider = 'gemini' },
+  { exam, branch, subject, topic, provider = 'groq' },
   token
 ) =>
   apiPost(

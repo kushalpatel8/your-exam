@@ -2,20 +2,14 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { getStorageItem, setStorageItem } from '../utils/storage';
 
-const THEME_STORAGE_KEY = 'yourexam_theme';
+const THEME_STORAGE_KEY = 'yourexam_theme_v2';
 
 const ThemeContext = createContext(null);
 
 function getInitialTheme() {
   const saved = getStorageItem(THEME_STORAGE_KEY, null);
   if (saved === 'light' || saved === 'dark') return saved;
-  if (
-    typeof window !== 'undefined' &&
-    window.matchMedia?.('(prefers-color-scheme: dark)').matches
-  ) {
-    return 'dark';
-  }
-  return 'light';
+  return 'dark';
 }
 
 export function ThemeProvider({ children }) {
@@ -23,6 +17,7 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     const root = document.documentElement;
+    root.setAttribute('data-theme', theme);
     if (theme === 'dark') {
       root.classList.add('dark');
     } else {

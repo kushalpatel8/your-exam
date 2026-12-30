@@ -27,4 +27,4 @@ export const QUESTION_ORIGINS = {
 
 export const QUESTION_TYPES = ['MCQ', 'MSQ', 'NAT', 'DESCRIPTIVE'];
 
-export const AI_PROVIDERS = ['gemini', 'openai'];
+export const AI_PROVIDERS = ['groq', 'openai'];

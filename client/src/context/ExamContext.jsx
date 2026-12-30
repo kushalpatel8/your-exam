@@ -19,7 +19,7 @@ export function ExamProvider({ children }) {
   const [selectedSubject, setSelectedSubject] = useState('');
   const [selectedTopic, setSelectedTopic] = useState('');
   const [difficulty, setDifficulty] = useState('MEDIUM');
-  const [provider, setProvider] = useState('gemini');
+  const [provider, setProvider] = useState('groq');
 
   const selectExam = useCallback((exam) => {
     const normalized = exam === EXAMS.GATE ? EXAMS.GATE : EXAMS.UPSC;
