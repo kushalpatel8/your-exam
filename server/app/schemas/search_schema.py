@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field, field_validator
 
 
 class SearchRequest(BaseModel):
-    exam: Literal["UPSC", "GATE"]
+    exam: Literal["UPSC", "GATE", "JEE", "NEET"]
     branch: Optional[str] = None
     subject: Optional[str] = None
     topic: str = Field(

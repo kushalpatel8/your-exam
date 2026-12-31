@@ -80,8 +80,8 @@ class TavilyService:
         exam = exam.upper()
         search_type = search_type.upper()
 
-        if exam not in ("UPSC", "GATE"):
-            raise ValueError("Exam must be UPSC or GATE")
+        if exam not in ("UPSC", "GATE", "JEE", "NEET"):
+            raise ValueError("Exam must be UPSC, GATE, JEE, or NEET")
 
         if exam == "GATE" and not branch:
             raise ValueError("GATE branch is required")
@@ -94,6 +94,10 @@ class TavilyService:
 
         if exam == "UPSC":
             exam_context = "UPSC Civil Services Examination India"
+        elif exam == "JEE":
+            exam_context = "JEE Main and Advanced Engineering Entrance India"
+        elif exam == "NEET":
+            exam_context = "NEET UG Medical Entrance Examination India"
         else:
             exam_context = f"GATE {branch.upper()} examination India"
 

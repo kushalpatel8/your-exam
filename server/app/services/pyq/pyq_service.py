@@ -29,8 +29,8 @@ class PYQService:
         subject = subject.strip()
         topic = topic.strip()
 
-        if exam not in {"UPSC", "GATE"}:
-            raise ValueError("Exam must be UPSC or GATE.")
+        if exam not in {"UPSC", "GATE", "JEE", "NEET"}:
+            raise ValueError("Exam must be UPSC, GATE, JEE, or NEET.")
 
         if not subject:
             raise ValueError("Subject is required.")
@@ -41,7 +41,7 @@ class PYQService:
         if exam == "GATE" and not branch:
             raise ValueError("GATE branch is required.")
 
-        if exam == "UPSC":
+        if exam != "GATE":
             branch = None
 
         if not 1 <= max_results <= 20:

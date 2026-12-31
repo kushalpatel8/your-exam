@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field, ConfigDict, field_validator, model_valida
 # COMMON TYPES
 # ============================================================
 
-ExamType = Literal["UPSC", "GATE"]
+ExamType = Literal["UPSC", "GATE", "JEE", "NEET"]
 
 DifficultyType = Literal["Easy", "Medium", "Hard"]
 
@@ -67,8 +67,8 @@ class PracticeGenerateRequest(BaseModel):
             if self.branch not in allowed_branches:
                 raise ValueError("Invalid GATE branch.")
 
-        if self.exam == "UPSC" and self.branch:
-            raise ValueError("Branch is not applicable for UPSC.")
+        if self.exam != "GATE" and self.branch:
+            raise ValueError(f"Branch is not applicable for {self.exam}.")
 
         return self
 

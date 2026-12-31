@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import Button from '../../components/common/Button';
 import Dropdown from '../../components/common/Dropdown';
 import EmptyState from '../../components/common/EmptyState';
@@ -16,9 +16,21 @@ import { pyqController } from '../../controllers/pyqController';
 import { searchController } from '../../controllers/searchController';
 
 const Search = () => {
-  const [exam, setExam] = useState(EXAMS.UPSC);
+  const [searchParams] = useSearchParams();
+  const initialExamParam = (searchParams.get('exam') || '').toUpperCase();
+  const initialExam = Object.values(EXAMS).includes(initialExamParam)
+    ? initialExamParam
+    : EXAMS.UPSC;
+  const initialSubjectParam = searchParams.get('subject');
+  const defaultSubjects = getSubjectsForExam(initialExam, 'CSE');
+
+  const [exam, setExam] = useState(initialExam);
   const [branch, setBranch] = useState('CSE');
-  const [subject, setSubject] = useState(getSubjectsForExam(EXAMS.UPSC)[0]);
+  const [subject, setSubject] = useState(
+    initialSubjectParam && defaultSubjects.includes(initialSubjectParam)
+      ? initialSubjectParam
+      : defaultSubjects[0]
+  );
   const [topic, setTopic] = useState('');
   const [difficulty, setDifficulty] = useState('MEDIUM');
   const [loading, setLoading] = useState(false);
@@ -140,7 +152,7 @@ const Search = () => {
             setExam(val);
             setSubject(getSubjectsForExam(val, branch)[0] || '');
           }}
-          options={[EXAMS.UPSC, EXAMS.GATE]}
+          options={[EXAMS.UPSC, EXAMS.GATE, EXAMS.JEE, EXAMS.NEET]}
           placeholder=""
         />
         {exam === 'GATE' && (

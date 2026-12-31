@@ -3,7 +3,7 @@ from pydantic import BaseModel, Field
 
 
 class AIRequest(BaseModel):
-    exam: Literal["UPSC", "GATE"]
+    exam: Literal["UPSC", "GATE", "JEE", "NEET"]
     branch: Optional[str] = None
     subject: str
     topic: str

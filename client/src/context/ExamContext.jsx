@@ -22,7 +22,7 @@ export function ExamProvider({ children }) {
   const [provider, setProvider] = useState('groq');
 
   const selectExam = useCallback((exam) => {
-    const normalized = exam === EXAMS.GATE ? EXAMS.GATE : EXAMS.UPSC;
+    const normalized = Object.values(EXAMS).includes(exam) ? exam : EXAMS.UPSC;
     setSelectedExam(normalized);
     setSelectedSubject('');
     setSelectedTopic('');

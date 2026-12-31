@@ -63,7 +63,7 @@ const AIExplanation = () => {
           label="Exam"
           value={exam}
           onChange={handleExamChange}
-          options={[EXAMS.UPSC, EXAMS.GATE]}
+          options={[EXAMS.UPSC, EXAMS.GATE, EXAMS.JEE, EXAMS.NEET]}
           placeholder=""
         />
         {exam === 'GATE' && (

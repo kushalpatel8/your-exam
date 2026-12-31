@@ -106,8 +106,8 @@ async def search_by_image(
     current_user: dict = Depends(get_current_user),
 ):
     normalized_exam = exam.strip().upper()
-    if normalized_exam not in {"UPSC", "GATE"}:
-        raise HTTPException(status_code=400, detail="Exam must be UPSC or GATE.")
+    if normalized_exam not in {"UPSC", "GATE", "JEE", "NEET"}:
+        raise HTTPException(status_code=400, detail="Exam must be UPSC, GATE, JEE, or NEET.")
     if normalized_exam == "GATE" and not (branch and branch.strip()):
         raise HTTPException(status_code=400, detail="GATE branch is required.")
 

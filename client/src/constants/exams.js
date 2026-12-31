@@ -1,6 +1,8 @@
 export const EXAMS = {
   UPSC: 'UPSC',
   GATE: 'GATE',
+  JEE: 'JEE',
+  NEET: 'NEET',
 };
 
 export const EXAM_OPTIONS = [
@@ -15,6 +17,18 @@ export const EXAM_OPTIONS = [
     label: 'GATE',
     fullName: 'Graduate Aptitude Test in Engineering',
     description: 'Core engineering subjects, Engineering Math & Aptitude',
+  },
+  {
+    id: EXAMS.JEE,
+    label: 'JEE',
+    fullName: 'JEE Main & Advanced',
+    description: 'Physics, Chemistry & Mathematics (MCQ & Numerical)',
+  },
+  {
+    id: EXAMS.NEET,
+    label: 'NEET UG',
+    fullName: 'National Eligibility cum Entrance Test',
+    description: 'Physics, Chemistry & Biology (Botany & Zoology)',
   },
 ];
 

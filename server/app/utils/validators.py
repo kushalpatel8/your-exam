@@ -1,7 +1,7 @@
 from bson import ObjectId
 from bson.errors import InvalidId
 
-ALLOWED_EXAMS = {"UPSC", "GATE"}
+ALLOWED_EXAMS = {"UPSC", "GATE", "JEE", "NEET"}
 ALLOWED_GATE_BRANCHES = {
     "CSE", "ECE", "ME", "CE",
     "EE", "IN", "CH", "BT",
@@ -17,17 +17,17 @@ def clean_text(value: str | None) -> str:
 
 
 def normalize_exam(exam: str) -> str:
-    """Validate and normalize an exam name to UPSC or GATE."""
+    """Validate and normalize an exam name to UPSC, GATE, JEE, or NEET."""
     normalized = clean_text(exam).upper()
     if normalized not in ALLOWED_EXAMS:
-        raise ValueError("Exam must be UPSC or GATE.")
+        raise ValueError("Exam must be UPSC, GATE, JEE, or NEET.")
     return normalized
 
 
 def normalize_branch(exam: str, branch: str | None) -> str | None:
-    """Validate and normalize GATE branch; returns None for UPSC."""
+    """Validate and normalize GATE branch; returns None for non-GATE exams."""
     normalized_exam = normalize_exam(exam)
-    if normalized_exam == "UPSC":
+    if normalized_exam != "GATE":
         return None
 
     normalized_branch = clean_text(branch).upper()

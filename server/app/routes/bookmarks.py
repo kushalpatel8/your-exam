@@ -13,7 +13,7 @@ router = APIRouter(prefix="/api/bookmarks", tags=["Bookmarks"])
 class BookmarkCreate(BaseModel):
     question_id: str | None = None
     question_text: str = Field(min_length=5)
-    exam: Literal["UPSC", "GATE"]
+    exam: Literal["UPSC", "GATE", "JEE", "NEET"]
     subject: str
     topic: str
     question_origin: Literal["PYQ", "AI_EXPECTED"]

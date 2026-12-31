@@ -9,7 +9,7 @@ class UserModel(BaseModel):
     profile_image: Optional[str] = None
     
     exam_preferances: list[
-        Literal["UPSC", "GATE"]
+        Literal["UPSC", "GATE", "JEE", "NEET"]
     ] = Field(default_factory=list)
     
     gate_branch: Optional[str] = None

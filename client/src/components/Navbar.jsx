@@ -36,7 +36,7 @@ const Navbar = () => {
               YourExam
             </span>
             <span className="hidden rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-indigo-700 sm:inline-block dark:bg-indigo-950/60 dark:text-indigo-300">
-              UPSC · GATE
+              UPSC · GATE · JEE · NEET
             </span>
           </div>
         </Link>

@@ -6,14 +6,14 @@ class UserCreate(BaseModel):
     email: EmailStr
     full_name: Optional[str] = None
     exam_preference: list[
-        Literal["UPSC","GATE"]
+        Literal["UPSC", "GATE", "JEE", "NEET"]
     ] = Field(default_factory=list)
     gate_branch:Optional[str] = None
     
 class UserUpdate(BaseModel):
     full_name: Optional[str] = None
     exam_preference: list[
-        Literal["UPSC", "GATE"]
+        Literal["UPSC", "GATE", "JEE", "NEET"]
     ] = None
     gate_branch: Optional[str] = None
     
@@ -23,7 +23,7 @@ class UserResponse(BaseModel):
     full_name: Optional[str] = None
     profile_image: Optional[str] = None
     exam_preference: list[
-        Literal["UPSC", "GATE"]
+        Literal["UPSC", "GATE", "JEE", "NEET"]
     ] = Field(default_factory=list)
     gate_branch: Optional[str] = None
     

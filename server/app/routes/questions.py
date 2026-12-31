@@ -8,7 +8,7 @@ router = APIRouter(prefix="/api/questions", tags=["Questions"])
 
 @router.get("/")
 async def get_questions(
-    exam: str = Query(..., pattern="^(UPSC|GATE)$"),
+    exam: str = Query(..., pattern="^(UPSC|GATE|JEE|NEET)$"),
     subject: str | None = None,
     topic: str | None = None,
     origin: str | None = Query(

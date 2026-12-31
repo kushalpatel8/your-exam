@@ -6,6 +6,8 @@ export const ROUTES = {
   EXAM_SELECTION: '/dashboard/exam-selection',
   UPSC_DASHBOARD: '/dashboard/upsc',
   GATE_DASHBOARD: '/dashboard/gate',
+  JEE_DASHBOARD: '/dashboard/jee',
+  NEET_DASHBOARD: '/dashboard/neet',
   SEARCH: '/search',
   SEARCH_HISTORY: '/search/history',
   UPSC: '/upsc',

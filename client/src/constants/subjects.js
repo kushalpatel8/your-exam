@@ -79,8 +79,23 @@ export const GATE_SUBJECTS_BY_BRANCH = {
   ],
 };
 
+export const JEE_SUBJECTS = [
+  'Physics',
+  'Chemistry',
+  'Mathematics',
+];
+
+export const NEET_SUBJECTS = [
+  'Physics',
+  'Chemistry',
+  'Biology (Botany)',
+  'Biology (Zoology)',
+];
+
 export function getSubjectsForExam(exam, branch = 'CSE') {
   if (exam === 'UPSC') return UPSC_SUBJECTS;
+  if (exam === 'JEE') return JEE_SUBJECTS;
+  if (exam === 'NEET') return NEET_SUBJECTS;
   if (exam === 'GATE') {
     const code = (branch || 'CSE').toUpperCase();
     return GATE_SUBJECTS_BY_BRANCH[code] || DEFAULT_GATE_SUBJECTS;

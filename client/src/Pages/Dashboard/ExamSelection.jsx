@@ -11,7 +11,17 @@ const ExamSelection = () => {
   const { selectedExam, selectedBranch, selectExam, selectBranch } = useExam();
 
   const handleContinue = () => {
-    navigate(selectedExam === 'GATE' ? ROUTES.GATE_DASHBOARD : ROUTES.UPSC_DASHBOARD);
+    if (selectedExam === 'GATE') {
+      navigate(ROUTES.GATE_DASHBOARD);
+    } else if (selectedExam === 'UPSC') {
+      navigate(ROUTES.UPSC_DASHBOARD);
+    } else if (selectedExam === 'JEE') {
+      navigate(ROUTES.JEE_DASHBOARD);
+    } else if (selectedExam === 'NEET') {
+      navigate(ROUTES.NEET_DASHBOARD);
+    } else {
+      navigate(ROUTES.SEARCH);
+    }
   };
 
   return (

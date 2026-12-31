@@ -62,7 +62,7 @@ const AIQuestionGenerator = () => {
             setExam(val);
             setSubject(getSubjectsForExam(val, branch)[0] || '');
           }}
-          options={[EXAMS.UPSC, EXAMS.GATE]}
+          options={[EXAMS.UPSC, EXAMS.GATE, EXAMS.JEE, EXAMS.NEET]}
           placeholder=""
         />
         {exam === 'GATE' && (

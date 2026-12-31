@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field, ConfigDict
 
 class SearchHistoryModel(BaseModel):
     clerk_user_id: str
-    exam: Literal["UPSC", "GATE"]
+    exam: Literal["UPSC", "GATE", "JEE", "NEET"]
     branch: Optional[str] = None
     subject: Optional[str] = None
     topic: str

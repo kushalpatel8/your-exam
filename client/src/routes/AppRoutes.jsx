@@ -11,6 +11,8 @@ import Bookmarks from '../Pages/Bookmarks/Bookmarks.jsx';
 import Dashboard from '../Pages/Dashboard/Dashboard.jsx';
 import ExamSelection from '../Pages/Dashboard/ExamSelection.jsx';
 import GATEDashboard from '../Pages/Dashboard/GATEDashboard.jsx';
+import JEEDashboard from '../Pages/Dashboard/JEEDashboard.jsx';
+import NEETDashboard from '../Pages/Dashboard/NEETDashboard.jsx';
 import UPSCDashboard from '../Pages/Dashboard/UPSCDashboard';
 import GATEBranches from '../Pages/GATE/GATEBranches.jsx';
 import GATEPYQ from '../Pages/GATE/GATEPYQ.jsx';
@@ -63,6 +65,8 @@ const AppRoutes = () => {
           <Route path={ROUTES.EXAM_SELECTION} element={<ExamSelection />} />
           <Route path={ROUTES.UPSC_DASHBOARD} element={<UPSCDashboard />} />
           <Route path={ROUTES.GATE_DASHBOARD} element={<GATEDashboard />} />
+          <Route path={ROUTES.JEE_DASHBOARD} element={<JEEDashboard />} />
+          <Route path={ROUTES.NEET_DASHBOARD} element={<NEETDashboard />} />
 
           {/* Search */}
           <Route path={ROUTES.SEARCH} element={<Search />} />

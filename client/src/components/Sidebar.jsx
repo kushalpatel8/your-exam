@@ -6,6 +6,8 @@ const SIDEBAR_LINKS = [
   { label: 'Topic & PYQ Search', to: ROUTES.SEARCH },
   { label: 'UPSC CSE', to: ROUTES.UPSC },
   { label: 'GATE', to: ROUTES.GATE },
+  { label: 'JEE', to: ROUTES.JEE_DASHBOARD },
+  { label: 'NEET UG', to: ROUTES.NEET_DASHBOARD },
   { label: 'AI Tutor', to: ROUTES.AI },
   { label: 'Practice Tests', to: ROUTES.PRACTICE },
   { label: 'Bookmarks', to: ROUTES.BOOKMARKS },

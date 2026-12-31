@@ -111,6 +111,32 @@ const Dashboard = () => {
             Select your engineering branch, review PYQs, and practice NAT/MSQ tests.
           </p>
         </Link>
+
+        <Link
+          to={ROUTES.JEE_DASHBOARD}
+          className="rounded-2xl border border-slate-200 bg-white p-6 transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-800/60"
+        >
+          <span className="rounded-md bg-violet-100 px-2.5 py-1 text-xs font-bold text-violet-800 dark:bg-violet-900/40 dark:text-violet-300">
+            JEE
+          </span>
+          <h2 className="mt-3 text-lg font-bold">JEE Workspace</h2>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            Physics, Chemistry &amp; Maths PYQs, numericals, and expected questions.
+          </p>
+        </Link>
+
+        <Link
+          to={ROUTES.NEET_DASHBOARD}
+          className="rounded-2xl border border-slate-200 bg-white p-6 transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-800/60"
+        >
+          <span className="rounded-md bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
+            NEET UG
+          </span>
+          <h2 className="mt-3 text-lg font-bold">NEET Workspace</h2>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            NCERT-mapped Biology, Physics &amp; Chemistry PYQs and expected questions.
+          </p>
+        </Link>
       </div>
 
       {/* Recent Activity */}

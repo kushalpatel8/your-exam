@@ -56,7 +56,7 @@ const Bookmarks = () => {
         subtitle="Saved UPSC & GATE PYQs and expected questions for fast revision."
         actions={
           <div className="flex gap-2">
-            {['ALL', 'UPSC', 'GATE'].map((ex) => (
+            {['ALL', 'UPSC', 'GATE', 'JEE', 'NEET'].map((ex) => (
               <Button
                 key={ex}
                 size="sm"

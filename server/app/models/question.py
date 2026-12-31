@@ -14,7 +14,7 @@ class QuestionSource(BaseModel):
 
 class QuestionModel(BaseModel):
     clerk_user_id: Optional[str] = None
-    exam: Literal["UPSC", "GATE"]
+    exam: Literal["UPSC", "GATE", "JEE", "NEET"]
     branch: Optional[str] = None
     subject: str
     topic: str

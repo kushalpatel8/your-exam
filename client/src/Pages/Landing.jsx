@@ -87,13 +87,55 @@ const SAMPLE_BANK = [
       rationale: 'Combines classic resource-allocation math with safety-algorithm edge cases.',
     },
   },
+  {
+    id: 'jee-electrostatics',
+    exam: 'JEE',
+    subject: 'Physics',
+    topic: 'Gauss Law & Electrostatics',
+    keywords: ['gauss', 'electrostatics', 'flux', 'electric field', 'jee'],
+    pyq: {
+      year: 'JEE Main 2023',
+      tag: 'Physics · Numerical',
+      question:
+        'A point charge q is placed at one corner of a cube of side a. What is the electric flux passing through each of the three faces of the cube not touching the charge?',
+      answer: 'q / (24ε₀). By symmetry, 3 faces touching the corner have zero flux, and the total flux through the cube is q/8ε₀ shared equally among the remaining 3 faces.',
+    },
+    expected: {
+      tag: 'Expected 2026 · Trend Match',
+      probability: '91% Topic Relevance',
+      question:
+        'A non-uniform electric field E = (axî + byĵ) passes through a hollow cube of side L. Calculate the net charge enclosed inside the cube.',
+      rationale: 'JEE Main & Advanced frequently pair Gauss Law with variable-field integration.',
+    },
+  },
+  {
+    id: 'neet-genetics',
+    exam: 'NEET',
+    subject: 'Biology (Botany)',
+    topic: 'Molecular Basis of Inheritance (Lac Operon)',
+    keywords: ['lac operon', 'dna', 'rna', 'transcription', 'neet', 'biology'],
+    pyq: {
+      year: 'NEET UG 2023',
+      tag: 'Biology · NCERT Line',
+      question:
+        'In the Lac Operon of E. coli, what is the role of the repressor protein encoded by the i gene in the absence of lactose (inducer)?',
+      answer: 'It binds to the operator region (o) of the operon and prevents RNA polymerase from transcribing the structural genes (z, y, a).',
+    },
+    expected: {
+      tag: 'Expected 2026 · High Yield',
+      probability: '94% Topic Relevance',
+      question:
+        'If a mutation prevents allolactose from binding to the lac repressor protein, what will be the expression status of β-galactosidase and permease in the presence of lactose?',
+      rationale: 'Assertion-Reason questions on Lac Operon mutations are recurring NEET UG favorites.',
+    },
+  },
 ];
 
 const TRENDING_CHIPS = [
   'Constitutional Amendments',
   'Dynamic Programming',
-  'Monetary Policy & RBI',
-  'OS Deadlocks',
+  'Gauss Law',
+  'Lac Operon',
 ];
 
 const Landing = () => {
@@ -128,7 +170,7 @@ const Landing = () => {
         <div className="mx-auto max-w-5xl text-center">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-indigo-700 shadow-xs dark:border-indigo-800/70 dark:bg-slate-800/80 dark:text-indigo-300">
             <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            Built for UPSC CSE &amp; GATE Aspirants
+            Built for UPSC, GATE, JEE &amp; NEET Aspirants
           </div>
 
           <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
@@ -174,6 +216,8 @@ const Landing = () => {
                   { id: 'ALL', label: 'All Exams' },
                   { id: 'UPSC', label: 'UPSC CSE' },
                   { id: 'GATE', label: 'GATE' },
+                  { id: 'JEE', label: 'JEE' },
+                  { id: 'NEET', label: 'NEET' },
                 ].map((tab) => (
                   <button
                     key={tab.id}
@@ -364,7 +408,7 @@ const Landing = () => {
       <section id="exam-tracks" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-            Two Rigorous Exams. One Focused Workspace.
+            Four Competitive Exams. One Focused Workspace.
           </h2>
           <p className="mt-3 text-sm text-slate-600 sm:text-base dark:text-slate-300">
             Tailored question mapping for both analytical civil services and technical engineering
@@ -435,6 +479,72 @@ const Landing = () => {
               <li className="flex items-center gap-2">
                 <span className="text-emerald-600 dark:text-emerald-400">✓</span>
                 Expected variations modeled on recent IIT paper trends
+              </li>
+            </ul>
+          </div>
+
+          {/* JEE Card */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-800/60">
+            <div className="flex items-center justify-between">
+              <span className="rounded-lg bg-violet-100 px-3 py-1 text-xs font-bold text-violet-800 dark:bg-violet-900/40 dark:text-violet-300">
+                JEE
+              </span>
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                Main &amp; Advanced
+              </span>
+            </div>
+            <h3 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">
+              Joint Entrance Examination
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Search Physics, Chemistry, and Mathematics concepts to get NTA &amp; IIT JEE PYQs
+              alongside multi-concept numerical and MCQ expected questions.
+            </p>
+            <ul className="mt-5 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              <li className="flex items-center gap-2">
+                <span className="text-emerald-600 dark:text-emerald-400">✓</span>
+                Chapter-wise JEE Main &amp; Advanced PYQs
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="text-emerald-600 dark:text-emerald-400">✓</span>
+                Step-by-step formula &amp; derivation solutions
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="text-emerald-600 dark:text-emerald-400">✓</span>
+                High-yield expected numericals &amp; MCQs
+              </li>
+            </ul>
+          </div>
+
+          {/* NEET Card */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-800/60">
+            <div className="flex items-center justify-between">
+              <span className="rounded-lg bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
+                NEET UG
+              </span>
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                Physics · Chemistry · Biology
+              </span>
+            </div>
+            <h3 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">
+              National Eligibility cum Entrance Test
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Master NCERT-aligned Botany, Zoology, Physics, and Chemistry with past NEET PYQs and
+              statement-based expected questions.
+            </p>
+            <ul className="mt-5 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              <li className="flex items-center gap-2">
+                <span className="text-emerald-600 dark:text-emerald-400">✓</span>
+                NCERT-mapped Biology, Physics &amp; Chemistry PYQs
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="text-emerald-600 dark:text-emerald-400">✓</span>
+                Assertion-Reason &amp; statement-type practice
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="text-emerald-600 dark:text-emerald-400">✓</span>
+                Expected questions from high-weightage chapters
               </li>
             </ul>
           </div>

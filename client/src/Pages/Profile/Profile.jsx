@@ -79,7 +79,7 @@ const Profile = () => {
           label="Primary Exam"
           value={currentExam}
           onChange={setExamPref}
-          options={[EXAMS.UPSC, EXAMS.GATE]}
+          options={[EXAMS.UPSC, EXAMS.GATE, EXAMS.JEE, EXAMS.NEET]}
           placeholder=""
         />
         {currentExam === 'GATE' && (

@@ -21,8 +21,8 @@ class PracticeGenerator:
         provider: str | None = None,
     ) -> list[dict]:
 
-        if exam not in {"UPSC", "GATE"}:
-            raise ValueError("Exam must be UPSC or GATE.")
+        if exam not in {"UPSC", "GATE", "JEE", "NEET"}:
+            raise ValueError("Exam must be UPSC, GATE, JEE, or NEET.")
 
         if exam == "GATE" and not branch:
             raise ValueError("GATE branch is required.")
