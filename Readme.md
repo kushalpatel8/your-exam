@@ -1,6 +1,6 @@
-# YourExam (PrepAI) — UPSC & GATE PYQ & Expected Question Explorer
+# YourExam (PrepAI) — UPSC, GATE, JEE & NEET PYQ & Expected Question Explorer
 
-**YourExam** is a full-stack AI-powered exam preparation platform built for **UPSC Civil Services (CSE)** and **GATE** aspirants. Students can search any syllabus topic, paste a past-year question, or upload a photo/screenshot of a question to immediately get **related Previous Year Questions (PYQs)**, **high-probability Expected Questions** (with 4 options, answer, and explanation), structured topic explanations, and timed practice tests.
+**YourExam** is a full-stack AI-powered exam preparation platform built for **UPSC Civil Services (CSE)**, **GATE**, **JEE (Main & Advanced)**, and **NEET UG** aspirants. Students can search any syllabus topic, paste a past-year question, or upload a photo/screenshot of a question to immediately get **related Previous Year Questions (PYQs)**, **high-probability Expected Questions** (with 4 options, answer, and explanation), structured topic explanations, and timed practice tests.
 
 - **Live:** https://your-exam.vercel.app
 
@@ -8,8 +8,8 @@
 
 ## Key Features
 
-- **Topic & PYQ Search**: Search any UPSC (GS I–IV, CSAT) or GATE (13 branches: CSE, ECE, EE, ME, CE, etc.) topic to surface validated PYQs alongside AI-generated expected questions.
-- **Search by Photo / Screenshot**: Upload an image (PNG, JPEG, WEBP, GIF up to 5 MB) of a question or textbook page. Local **RapidOCR** extracts the text, **Groq** classifies the subject/topic and solves the uploaded question, and the backend fetches related PYQs and expected questions.
+- **Topic & PYQ Search**: Search any **UPSC** (GS I–IV, CSAT), **GATE** (13 branches: CSE, ECE, EE, ME, CE, etc.), **JEE** (Physics, Chemistry, Mathematics), or **NEET UG** (Physics, Chemistry, Botany, Zoology) topic to surface validated PYQs alongside AI-generated expected questions.
+- **Search by Photo / Screenshot**: Upload an image (PNG, JPEG, WEBP, GIF up to 5 MB) of a question or textbook page. **OCR.space** extracts the text via `httpx`, **Groq** classifies the subject/topic and solves the uploaded question (returning its answer & explanation), and the backend fetches related PYQs and expected questions.
 - **Structured AI Tutor & Explanations**: Returns structured JSON breakdowns (Overview, Core Concepts, Common Exam Traps, Quick Revision Table, and Exam Tips) rendered as interactive UI cards.
 - **Practice Test Engine**: Generate custom MCQ/MSQ/NAT practice sessions, submit answers, and track score, accuracy, and duration.
 - **Bookmarks & Quick Revision**: Save PYQs and expected questions by exam/topic for rapid revision.
@@ -25,7 +25,7 @@ flowchart LR
 
     subgraph Client["Frontend (client/src)"]
         FE --> R["AppRoutes (Public / Protected)"]
-        R --> P["Pages (Landing, Search, UPSC, GATE, AI, Practice, Bookmarks)"]
+        R --> P["Pages (Landing, Search, UPSC, GATE, JEE, NEET, AI, Practice, Bookmarks)"]
         P --> C["Controllers"]
         C --> S["Services (fetch + Clerk JWT)"]
     end
@@ -36,7 +36,7 @@ flowchart LR
     subgraph Server["Backend (server/app)"]
         API --> Auth["JWKS JWT Verification (security.py)"]
         API --> Routes["Routes (users, search, questions, ai, bookmarks, practice)"]
-        Routes --> OCR["RapidOCR (Local Image OCR)"]
+        Routes --> OCR["OCR.space REST API (httpx)"]
         Routes --> PYQ["PYQService + Validator"]
         Routes --> Prac["PracticeService + Evaluator"]
         Routes --> Cache["CacheService (TTL)"]
@@ -56,7 +56,7 @@ sequenceDiagram
     participant User as Student
     participant UI as Search Page
     participant API as FastAPI (/api/search/by-image)
-    participant OCR as RapidOCR (Local)
+    participant OCR as OCR.space API
     participant LLM as Groq (openai/gpt-oss-120b)
     participant Tavily as Tavily Search
     participant DB as MongoDB Atlas
@@ -83,7 +83,7 @@ sequenceDiagram
 | **Frontend** | React 19, Vite 8, Tailwind CSS v4, React Router v7, `@clerk/react` v6 |
 | **Backend** | FastAPI, Uvicorn, Pydantic v2 (`pydantic-settings`), `PyJWT[crypto]`, `httpx` |
 | **Database** | MongoDB Atlas (`pymongo` `AsyncMongoClient`) with TTL cache & indexes |
-| **AI & Search** | Groq (`openai` async SDK), Tavily (`tavily-python`), `rapidocr-onnxruntime` |
+| **AI & Search** | Groq (`openai` async SDK), Tavily (`tavily-python`), OCR.space API (`httpx`) |
 
 ---
 
@@ -105,6 +105,7 @@ your-exam/
 │   │   ├── services/         # api, authService, userService, searchService, questionService, aiService, pyqService, practiceService, bookmarkService
 │   │   └── utils/            # formatDate, formatText, storage, helpers
 │   ├── .env.example
+│   ├── vercel.json
 │   └── package.json
 │
 └── server/
@@ -117,6 +118,7 @@ your-exam/
     │   ├── services/         # ai/, cache/, practice/, pyq/, search/
     │   ├── utils/            # validators, serializers, json_parser, text_utils
     │   └── main.py
+    ├── .python-version
     └── requirements.txt
 ```
 
