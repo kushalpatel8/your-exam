@@ -1,5 +1,12 @@
-const rawBaseUrl = import.meta.env.VITE_API_URL || 'https://your-exam-server.vercel.app';
-export const API_BASE_URL = rawBaseUrl.replace(/\/+$/, '');
+const PROD_API_URL = 'https://your-exam-server.vercel.app';
+const envBaseUrl = (import.meta.env.VITE_API_URL || PROD_API_URL).replace(/\/+$/, '');
+const isDeployedHost =
+  typeof window !== 'undefined' &&
+  window.location.hostname !== 'localhost' &&
+  window.location.hostname !== '127.0.0.1';
+const isLocalEnvUrl = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(envBaseUrl);
+
+export const API_BASE_URL = isDeployedHost && isLocalEnvUrl ? PROD_API_URL : envBaseUrl;
 
 let authTokenGetter = null;
 
