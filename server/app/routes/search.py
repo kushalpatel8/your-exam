@@ -1,3 +1,4 @@
+import asyncio
 from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
 from app.core.security import get_current_user
@@ -157,20 +158,7 @@ async def search_by_image(
     related_pyqs: list[dict] = []
     expected_questions: list[dict] = []
 
-    try:
-        pyq_result = await pyq_service.get_pyqs(
-            exam=normalized_exam,
-            subject=detected_subject,
-            topic=detected_topic,
-            branch=normalized_branch,
-            provider="groq",
-        )
-        related_pyqs = pyq_result.get("questions", [])
-    except Exception:
-        related_pyqs = []
-
-    try:
-        exp_prompt = f"""
+    exp_prompt = f"""
 Based on this {normalized_exam} photo query:
 Topic: {detected_topic}
 Subject: {detected_subject}
@@ -191,16 +179,30 @@ Generate 4 expected exam questions in strict JSON:
   ]
 }}
 """.strip()
-        exp_result = await llm.generate_json(
-            prompt=exp_prompt,
-            system_instruction="You are an expert UPSC and GATE question designer. Return valid JSON only.",
-        )
-        for q in (exp_result.get("questions", []) if isinstance(exp_result, dict) else []):
+
+    pyq_task = pyq_service.get_pyqs(
+        exam=normalized_exam,
+        subject=detected_subject,
+        topic=detected_topic,
+        branch=normalized_branch,
+        provider="groq",
+        max_results=5,
+    )
+    exp_task = llm.generate_json(
+        prompt=exp_prompt,
+        system_instruction="You are an expert UPSC, GATE, JEE, and NEET question designer. Return valid JSON only.",
+    )
+
+    pyq_res, exp_res = await asyncio.gather(pyq_task, exp_task, return_exceptions=True)
+
+    if isinstance(pyq_res, dict):
+        related_pyqs = pyq_res.get("questions", [])
+
+    if isinstance(exp_res, dict):
+        for q in exp_res.get("questions", []):
             if isinstance(q, dict) and q.get("question_text"):
                 q["question_origin"] = "AI_EXPECTED"
                 expected_questions.append(q)
-    except Exception:
-        expected_questions = []
 
     return {
         "success": True,
