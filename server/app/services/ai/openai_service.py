@@ -115,13 +115,13 @@ class OpenAIService:
         """
         ext = mime_type.split("/")[-1] if "/" in mime_type else "png"
         try:
-            async with httpx.AsyncClient(timeout=20.0) as http:
+            async with httpx.AsyncClient(timeout=6.0) as http:
                 ocr_res = await http.post(
                     "https://api.ocr.space/parse/image",
                     data={
                         "apikey": settings.ocr_space_api_key or "helloworld",
                         "language": "eng",
-                        "OCREngine": "2",
+                        "OCREngine": "1",
                     },
                     files={"file": (f"upload.{ext}", image_bytes, mime_type)},
                 )

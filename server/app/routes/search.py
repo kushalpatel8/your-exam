@@ -1,4 +1,5 @@
 import asyncio
+import time
 from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
 from app.core.security import get_current_user
@@ -106,6 +107,7 @@ async def search_by_image(
     subject: str | None = Form(None),
     current_user: dict = Depends(get_current_user),
 ):
+    started_at = time.monotonic()
     normalized_exam = exam.strip().upper()
     if normalized_exam not in {"UPSC", "GATE", "JEE", "NEET"}:
         raise HTTPException(status_code=400, detail="Exam must be UPSC, GATE, JEE, or NEET.")
@@ -193,7 +195,14 @@ Generate 4 expected exam questions in strict JSON:
         system_instruction="You are an expert UPSC, GATE, JEE, and NEET question designer. Return valid JSON only.",
     )
 
-    pyq_res, exp_res = await asyncio.gather(pyq_task, exp_task, return_exceptions=True)
+    remaining_budget = max(1.0, 8.0 - (time.monotonic() - started_at))
+    try:
+        pyq_res, exp_res = await asyncio.wait_for(
+            asyncio.gather(pyq_task, exp_task, return_exceptions=True),
+            timeout=remaining_budget,
+        )
+    except asyncio.TimeoutError:
+        pyq_res, exp_res = None, None
 
     if isinstance(pyq_res, dict):
         related_pyqs = pyq_res.get("questions", [])

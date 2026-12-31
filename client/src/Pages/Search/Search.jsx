@@ -53,27 +53,86 @@ const Search = () => {
     }
   };
 
+  const compressImageIfNeeded = (file) =>
+    new Promise((resolve) => {
+      if (!file || file.size <= 700 * 1024) {
+        resolve(file);
+        return;
+      }
+      const img = new Image();
+      const objectUrl = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(objectUrl);
+        const maxDim = 1280;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob(
+          (blob) => {
+            if (blob) {
+              resolve(new File([blob], 'question.jpg', { type: 'image/jpeg' }));
+            } else {
+              resolve(file);
+            }
+          },
+          'image/jpeg',
+          0.82
+        );
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        resolve(file);
+      };
+      img.src = objectUrl;
+    });
+
   const handlePhotoSearch = async () => {
     if (!photoFile) return;
     setLoading(true);
     setError(null);
+    const preparedFile = await compressImageIfNeeded(photoFile);
     const res = await searchController.runImageSearch({
-      file: photoFile,
+      file: preparedFile,
       exam,
       branch: exam === 'GATE' ? branch : null,
       subject,
     });
     if (res.success) {
+      const detectedTopic = res.data?.topic;
+      const detectedSubject = res.data?.subject || subject;
       setDetectedInfo({
-        topic: res.data?.topic,
-        subject: res.data?.subject,
+        topic: detectedTopic,
+        subject: detectedSubject,
         extracted_text: res.data?.extracted_text,
         answer: res.data?.uploaded_answer,
         explanation: res.data?.uploaded_explanation,
       });
-      if (res.data?.topic) setTopic(res.data.topic);
-      setPyqs(res.data?.related_pyqs || []);
-      setExpected(res.data?.expected_questions || []);
+      if (detectedTopic) setTopic(detectedTopic);
+
+      let nextPyqs = res.data?.related_pyqs || [];
+      let nextExpected = res.data?.expected_questions || [];
+
+      // If the serverless budget returned before PYQs/expected finished, fetch them in a second fast call.
+      if (nextPyqs.length === 0 && nextExpected.length === 0 && detectedTopic) {
+        const followUp = await pyqController.getPyqsWithExpected({
+          exam,
+          branch: exam === 'GATE' ? branch : null,
+          subject: detectedSubject,
+          topic: detectedTopic,
+          difficulty,
+          expected_question_count: 5,
+        });
+        if (followUp.success) {
+          nextPyqs = followUp.data?.related_pyqs || [];
+          nextExpected = followUp.data?.expected_questions || [];
+        }
+      }
+
+      setPyqs(nextPyqs);
+      setExpected(nextExpected);
     } else {
       setError(res.error);
     }
